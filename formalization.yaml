@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Fourier spectrum of orthogonal projections need not be almost surely constant"
+  description: >-
+    For every theta_0 < 1 there are a compact set K in some R^d and a probability measure carried by K such that, for
+    every theta in [0, theta_0], the Fourier spectrum at theta of the orthogonal projection to a hyperplane is not almost
+    surely constant, neither for the set nor for the measure.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.CA, math.MG]
+  msc2020: [42B10, 28A80, 28A75]
+
+sources:
+  - title: "Informal proof generated with the AI system Astra 6.3 (unpublished note)"
+    type: other
+    relationship: adapts
+    note: >-
+      The surface and the two reference normals are those of the note, in even dimension m = 2n. The proof is different:
+      no exact stationary phase formula is used. The exact values of the spectra and the examples for further pairs
+      (d, k) in the note are not formalized.
+  - title: "A Fourier analytic approach to exceptional set estimates for orthogonal projections"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/2404.11179v3"
+    note: "J. M. Fraser and A. E. de Orellana. Source of the definitions and of the question (Question 4.4)."
+  - title: "Applications of dimension interpolation to orthogonal projections"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/2502.03926"
+    note: "J. M. Fraser. Question 3.3 is the same question for compact sets and compactly supported measures."
+  - title: "The Maximum Codimension of a Salem Submanifold"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/2606.25157"
+    note: "J. Denson. A counterexample for theta = 0 should also follow from Theorem 1.1."
+
+status:
+  scope: >-
+    A negative answer for every theta < 1, for projections to hyperplanes (k = d - 1) in a dimension d depending on theta.
+    Other pairs (d, k), the exact values of the spectra, and theta = 1 are not treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated theorems and informal proof"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        New proof of the counterexample; Lean definitions, statements, and proofs; literature check;
+        preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorems, the proofs, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    Hyperplanes are given by unit normals, and almost every refers to the surface measure on the unit sphere instead of the
+    invariant measure on the Grassmannian. The supremum defining the spectrum of a measure is over s >= 0. The support
+    condition for sets is stated as: the measure vanishes outside some compact subset of the set. The note states exact
+    values on the two open sets; here the bounds that separate them are proved.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statements with the informal theorem. No human expert has reviewed the
+    work, and it has not been peer reviewed.
+
+alignment:
+  namespace: FourierSpectrum
+  statements:
+    - source: "Theorem 1 of the note, lower bound near the first normal and upper bound near the second, for m = 2n and k = d - 1"
+      lean: "FourierSpectrum.exists_open_sets"
+      module: Solution
+      status: proved
+    - source: "Negative answer to Question 4.4 for every theta < 1, for sets and for measures"
+      lean: "FourierSpectrum.not_ae_constant"
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."
